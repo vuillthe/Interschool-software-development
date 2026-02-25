@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Liste des produits (Vue.js)</title>
+
+    <!-- Optional CSS framework -->
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+            crossorigin="anonymous"
+    />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+
+<body>
+<!-- Root Vue -->
+<main id="app" class="container py-4">
+    <h1 class="mb-4">Products</h1>
+
+    <!-- Liste générée par Vue -->
+    <section
+            class="card mb-3"
+            v-for="product in products"
+            :key="product.id"
+    >
+        <div class="card-body">
+            <h2 class="h1 mb-3">
+                {{ product.title }}
+                <span
+                        v-if="!product.available"
+                        class="badge bg-danger align-middle ms-2"
+                >
+              unavailable
+            </span>
+            </h2>
+
+            <p class="mb-1">Price: {{ product.price }}.-</p>
+            <p class="mb-0">Id: {{ product.id }}</p>
+        </div>
+    </section>
+</main>
+
+<script type="module">
+    import { createApp } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
+
+    createApp({
+        data() {
+            return {
+                products: [
+                    { id: 1, title: "iPhone", price: 1100, available: true },
+                    { id: 2, title: "Samsung Galaxy", price: 999, available: true },
+                    { id: 3, title: "Surface Duo", price: 1399, available: false }
+                ]
+            };
+        }
+    }).mount("#app");
+</script>
+</body>
+</html>
